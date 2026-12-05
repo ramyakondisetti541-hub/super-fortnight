@@ -1,0 +1,312 @@
+-- =========================================
+-- CITI BANK DATA ANALYSIS
+-- 02: Customer Behaviour Analysis
+-- =========================================
+
+-- Question SECTION IIA :We need to find: 
+    Average  balance for each customer 
+    Number of transactions for each customer 
+    Classify each customer into a balance category 
+    Group customers by balance category 
+    Find: Number of customers, Average balance, Average transaction count 
+    Sort by average transaction count from highest to lowest  
+-- =========================================
+---Answer:Step 1: SELECT customer_id, 
+                  AVG(balance) as avg_balance 
+                  FROM `hip-rain-322909.banking_data.accounts` 
+                  GROUP BY customer_id;
+--Step 2:    SELECT a.customer_id, 
+             COUNT(t.transaction_id) as transaction_count 
+             FROM `hip-rain-322909.banking_data.accounts` a 
+             LEFT JOIN `hip-rain-322909.banking_data.transactions` t 
+             ON a.account_id = t.account_id 
+             GROUP BY a.customer_id 
+--Step 3:  customer balance = customer_id + average balance 
+           Customer transaction = transaction count 
+           WITH customer_balance as ( 
+          SELECT customer_id, 
+          AVG(balance) as avg_balance 
+          FROM `hip-rain-322909.banking_data.accounts` 
+           GROUP BY customer_id 
+            ), 
+          customer_transactions as( 
+           SELECT a.customer_id, 
+           COUNT(t.transaction_id) as transaction_count 
+           FROM `hip-rain-322909.banking_data.accounts` a 
+            LEFT JOIN `hip-rain-322909.banking_data.transactions` t 
+            ON a.account_id = t.account_id 
+            GROUP BY a.customer_id 
+            ) 
+          SELECT cb.customer_id, cb.avg_balance, ct.transaction_count 
+          FROM customer_balance cb 
+          JOIN customer_transactions ct 
+          ON cb.customer_id = ct.customer_id;
+--Step 4:  Balance categories 
+           WITH customer_balance as ( 
+           SELECT customer_id, 
+           AVG(balance) as avg_balance 
+           FROM `hip-rain-322909.banking_data.accounts` 
+           GROUP BY customer_id ), 
+          customer_transactions as( 
+          SELECT a.customer_id, 
+         COUNT(t.transaction_id) as transaction_count 
+         FROM `hip-rain-322909.banking_data.accounts` a 
+          LEFT JOIN `hip-rain-322909.banking_data.transactions` t 
+           ON a.account_id = t.account_id 
+          GROUP BY a.customer_id 
+           ), 
+          customer_metrics as ( 
+          SELECT cb.customer_id, cb.avg_balance, ct.transaction_count, 
+          CASE   
+          WHEN cb.avg_balance > 50000 THEN 'High balance' 
+          WHEN cb.avg_balance > 10000 THEN 'Medium balance' 
+          ELSE 'LOW balance' 
+          END as balance_category 
+          FROM customer_balance cb 
+          JOIN customer_transactions ct 
+          ON cb.customer_id = ct.customer_id  
+           ) 
+          SELECT balance_category, 
+          COUNT(*) as number_of_customers, 
+          AVG(avg_balance) as average_balance, 
+          AVG(transaction_count) as average_transaction_count 
+          FROM customer_metrics 
+          GROUP BY balance_category 
+          ORDER BY average_transaction_count DESC; 
+
+-- =========================================
+-- QUESTION SECTION IIB. We need to: 
+                        Look at transactions in 2025 only  
+                        Connect each transaction to its account  
+                        Find the account type  
+                        Group transactions by account type + month  
+                        Count transactions  
+                        Calculate total transaction amount  
+                        Rank months within each account type  
+                        Keep only the top 2
+-- =========================================
+
+-- Answer : -- Step 1: Join transactions with accounts -- to get the account type for each transaction. 
+
+                         WITH monthly_transactions AS ( 
+                         SELECT 
+                         a.account_type, 
+
+-- Extract the month name from the transaction date. 
+
+                         FORMAT_DATE('%B', DATE(t.transaction_date)) AS month_name, 
+                         COUNT(*) AS transaction_count, 
+                         SUM(t.amount) AS total_transaction_amount 
+                         FROM `hip-rain-322909.banking_data.transactions` t 
+                         JOIN `hip-rain-322909.banking_data.accounts` a 
+                         ON t.account_id = a.account_id 
+
+-- Consider only transactions that occurred in 2025. 
+
+                          WHERE EXTRACT(YEAR FROM t.transaction_date) = 2025 
+                          GROUP BY 
+                          a.account_type, 
+                          FORMAT_DATE('%B', DATE(t.transaction_date)) ), 
+                          ranked_months AS ( 
+
+-- Step 2: Rank the months for each account type -- based on the number of transactions. 
+                           SELECT 
+                           account_type, 
+                           month_name, 
+                           transaction_count, 
+                           total_transaction_amount, 
+-- Rank the months in descending order of transaction count.
+-- PARTITION BY account_type means each account type -- gets its own ranking. 
+                            RANK() OVER ( 
+                            PARTITION BY account_type 
+                            ORDER BY transaction_count DESC 
+                             ) AS rank 
+                            FROM monthly_transactions 
+                              ) 
+-- Step 3: Select the required columns from the ranked results. 
+                              SELECT 
+                              account_type, 
+                              month_name, 
+                              transaction_count, 
+                              total_transaction_amount, 
+                              rank 
+                              FROM ranked_months 
+-- Keep only the top 2 months for each account type. 
+                              WHERE rank <= 2 
+-- Sort the final results by account type and then by rank. 
+                               ORDER BY 
+                               account_type, 
+                                rank; 
+
+-- =========================================
+-- QUESTION SECTION IIC: Count the total number of CREDIT card transactions for each age group as of June 1, 2025. 
+Age Groups: 1. Under 30  2. 30-50  3. Over 50 Final result should be sorted from highest 
+-- to lowest transaction count.
+-- =========================================
+Answer :  Step 1: Calculate the age of each customer  as of June 1, 2025 
+          Step 2: Categorize customers into age groups 
+          Step 3: Identify accounts that have a CREDIT card 
+          Step 4: Connect customers to their accounts and then to transactions belonging to CREDIT card accounts 
+          Step5: Count transactions for each age group : Count transactions for each age group 
+
+          WITH customer_age AS ( 
+          SELECT 
+          c.customer_id, 
+         -- Calculate customer's age using date of birth and the fixed date June 1, 2025. 
+          DATE_DIFF( 
+          DATE '2025-06-01', 
+          DATE(c.date_of_birth), 
+           YEAR 
+          ) AS age 
+          FROM `hip-rain-322909.banking_data.customers` c -- Get customer information 
+          ), 
+          age_groups AS ( 
+         SELECT 
+         customer_id, 
+         age, 
+         -- Categorize customers based on their age. 
+         CASE 
+         WHEN age < 30 THEN 'Under 30' 
+         WHEN age BETWEEN 30 AND 50 THEN '30-50' 
+         WHEN age > 50 THEN 'Over 50' 
+         END AS age_group 
+         FROM customer_age 
+         ), 
+         credit_card_accounts AS ( 
+         SELECT    account_id, 
+         FROM `hip-rain-322909.banking_data.cards` 
+          -- Keep only CREDIT cards 
+         WHERE UPPER(card_type) = 'CREDIT' 
+         ), 
+         credit_card_transactions AS ( 
+         SELECT 
+         ag.age_group, 
+         t.transaction_id 
+        FROM age_groups ag 
+        -- Customer → Account 
+        JOIN `hip-rain-322909.banking_data.accounts` a 
+        ON ag.customer_id = a.customer_id 
+        -- Account → Credit Card Account 
+        JOIN credit_card_accounts cca 
+        ON a.account_id = cca.account_id 
+        -- Account → Transactions 
+        -- account_id is the common column between 
+        -- Transactions and Accounts. 
+       JOIN `hip-rain-322909.banking_data.transactions` t 
+        ON a.account_id = t.account_id 
+         ) 
+       SELECT 
+       age_group, 
+       -- Count total transactions 
+       COUNT(transaction_id) AS transaction_count 
+        FROM credit_card_transactions 
+       -- Group transactions by age group 
+       GROUP BY 
+       age_group 
+       -- Display highest transaction count first 
+       ORDER BY transaction_count DESC; 
+
+-- =========================================
+-- QUESTION SECTION-II.D Find the top 10 customers with the highest total balances 
+-- across their ACTIVE accounts. Required output:  1. Customer Name 2. Email 3. Total Balance  4. Number of Accounts  5. Earliest Account Opening Date 
+-- =========================================
+Answer : --STEP 1: Join Customers and Accounts and keep only ACTIVE accounts. 
+
+                   WITH active_customer_accounts AS ( 
+                   SELECT 
+                   c.customer_id, 
+-- Combine first name and last name to create  the customer's full name 
+                   CONCAT(c.first_name, ' ', c.last_name) AS customer_name, 
+-- Get the customer's email 
+                    c.email, 
+-- Account balance 
+                    a.balance, 
+-- Account ID will be used to count accounts 
+                    a.account_id, 
+-- Account opening date 
+                    a.opened_date 
+-- Customers table 
+                    FROM `hip-rain-322909.banking_data.customers` c 
+-- Join customers with their accounts 
+                    JOIN `hip-rain-322909.banking_data.accounts` a 
+                     ON c.customer_id = a.customer_id 
+-- Consider only ACTIVE accounts 
+                    WHERE UPPER(a.status) = 'ACTIVE' 
+                    ), 
+
+-- STEP 2: Calculate customer-level metrics 
+                    customer_balance_summary AS ( 
+                     SELECT 
+-- Customer's name 
+                   Customer_name, 
+-- Customer's email 
+                    email, 
+-- Add the balances of all active accounts 
+                  SUM(balance) AS total_balance, 
+-- Count the number of active accounts 
+                   COUNT(account_id) AS number_of_accounts, 
+-- Find the earliest opening date among active accounts 
+                    MIN(opened_date) AS earliest_account_opening_date 
+                    FROM active_customer_accounts 
+-- Combine all active accounts belonging to each customer 
+                    GROUP BY 
+                    customer_name, 
+                       email 
+                        ) 
+-- STEP 3: Select the top 10 customers 
+                        SELECT 
+                       Customer_name, 
+                       email, 
+                       total_balance, 
+                       number_of_accounts, 
+                        earliest_account_opening_date 
+                      FROM customer_balance_summary 
+-- Highest total balance should appear first 
+                        ORDER BY 
+                        total_balance DESC 
+-- Return only the top 10 customers 
+                        LIMIT 10;
+-- =========================================
+-- QUESTION SECTION-II.E -- List customers with more than one ACTIVE loan. 
+Required output: 1. Customer ID 2. Customer Name  3. Number of Active Loans 4. Total Loan Amount Sort by total loan amount from highest to lowest. 
+-- =========================================
+Answer: -- STEP 1: Join Customers and Loans and keep only ACTIVE loans. 
+
+   WITH active_loans AS ( 
+   SELECT 
+   c.customer_id, 
+-- Combine first name and last name to create the customer's full name. 
+   CONCAT(c.first_name, ' ', c.last_name) AS customer_name, 
+-- Loan ID is required to count loans. 
+    l.loan_id, 
+-- Loan amount will be used to calculate the total loan amount. 
+    l.loan_amount 
+-- Customers table 
+    FROM `hip-rain-322909.banking_data.customers` c 
+-- Join customers with their loans. 
+     JOIN `hip-rain-322909.banking_data.loans` l 
+     ON c.customer_id = l.customer_id 
+-- Consider only ACTIVE loans. 
+    WHERE UPPER(l.status) = 'ACTIVE' 
+      ) 
+-- STEP 2: Group loans by customer and calculate loan metrics. 
+      SELECT 
+-- Customer ID 
+     customer_id, 
+-- Customer full name 
+     customer_name, 
+-- Count the number of active loans 
+     COUNT(loan_id) AS number_of_active_loans, 
+-- Add all active loan amounts 
+     SUM(loan_amount) AS total_loan_amount 
+     FROM active_loans 
+-- Group all active loans belonging to the same customer. 
+     GROUP BY 
+     customer_id, 
+     customer_name 
+-- STEP 3: Keep only customers with more than one active loan. 
+         HAVING COUNT(loan_id) > 1 
+-- STEP 4: Sort customers by total loan amount from highest to lowest. 
+          ORDER BY 
+
+
