@@ -1,0 +1,201 @@
+employee_id,first_name,last_name,branch_id,position,email,phone,hire_date
+1,Donald,Garcia,11,Branch Manager,johnsonjoshuaexample.org,,09-12-2008
+2,Bridget,Pacheco,2,Operations Manager,garzaanthonyexample.org,538.990.8386,07-02-2010
+3,Jessica,Herrera,1,,helenpetersonexample.org,651.216.1559,26-07-2025
+4,Cynthia,Diaz,12,Mortgage Specialist,smillerexample.net,1-659-931-0341x316,03-12-2015
+5,Lydia,Trujillo,5,Customer Service Representative,elizabethmilesexample.net,1-219-528-3276x4835,02-06-2016
+6,Jeffrey,Bright,4,Operations Manager,clarksherriexample.net,837-767-2423x88496,25-02-2018
+7,Kayla,Peterson,4,,camposmichelleexample.org,1-326-691-6697x8480,11-09-2014
+8,Tracy,Rodriguez,3,Customer Service Representative,shawnmckayexample.net,282-781-4893x252,22-10-2015
+9,Christopher,Tucker,12,Teller,john39example.org,,09-02-2011
+10,Samuel,Holmes,2,Branch Manager,davidalvarezexample.net,848796-3834,09-12-2011
+11,Willie,Ramirez,11,IT Support Specialist,calebsmithexample.net,793.301.0310,
+12,Rodney,Owens,12,Accountant,ilewisexample.net,001-897-737-6311,30-08-2021
+13,Nancy,Jones,9,Branch Manager,brownjessicaexample.org,933.587.2624,
+14,Aaron,Myers,2,Accountant,williamsyvetteexample.org,432-867-7360,27-10-2024
+15,Wendy,Peters,10,Branch Manager,smitchellexample.net,,
+16,Susan,Miller,7,Branch Manager,smooreexample.org,4982050097,21-12-2012
+17,Shelly,Hudson,1,Compliance Officer,leonardjoeexample.org,,
+18,Stephen,Hickman,1,,harveyrobertexample.net,001-485-643-5346,20-12-2024
+19,Eric,Bass,2,Teller,ellisyolandaexample.org,783-684-2513,03-04-2021
+20,James,Walters,4,Operations Manager,contrerasangelaexample.net,524-711-8244,
+21,Charles,Ware,4,Compliance Officer,william40example.org,1-264-300-5242x7868,17-06-2024
+22,Michelle,Cherry,9,Teller,davenportbrandiexample.org,420545-0533x15869,
+23,Sandra,Patton,10,Accountant,nicolejohnsonexample.net,,02-08-2016
+24,Michelle,Rasmussen,1,IT Support Specialist,josephcobbexample.org,707633-7543x3036,19-06-2014
+25,Jessica,Edwards,9,,ifrazierexample.com,8147294019,13-09-2019
+26,Bradley,Graham,4,Teller,cruzbarbaraexample.com,,26-04-2018
+27,Samantha,Hanson,12,IT Support Specialist,michaeljonesexample.net,,12-08-2020
+28,Kevin,Clark,11,,cortezkevinexample.com,1-865-264-8236x62994,28-07-2022
+29,John,Alvarez,12,,steven73example.net,221.248.9513x4332,
+30,Linda,Dominguez,9,Mortgage Specialist,gibsonoliviaexample.net,567.463.2016,07-06-2017
+31,Jonathon,Wright,7,Compliance Officer,samanthamartinezexample.org,988.995.7986x872,14-03-2020
+32,Patrick,Hernandez,4,Financial Advisor,rsimsexample.com,443-545-5812,04-06-2013
+33,Tracy,Nelson,8,Compliance Officer,irussellexample.com,803566-9096x70546,
+34,Hunter,Green,10,,vjohnsonexample.net,1-462-972-9806x99016,
+35,James,Smith,5,Branch Manager,jason55example.com,264-517-0805x310,
+36,Daniel,Johnson,1,Operations Manager,johnwellsexample.org,001-437-645-2991,28-12-2014
+37,Doris,Jones,3,Loan Officer,tsandersexample.org,793-814-9190,11-05-2020
+38,Melissa,Rivas,12,IT Support Specialist,atkinsonlynnexample.org,657726-2849x87769,
+39,Lauren,Peterson,7,,ramirezshannonexample.com,001-596-750-7527,31-01-2024
+40,John,Russell,6,,angela83example.org,,
+41,Wendy,Pierce,5,Mortgage Specialist,hannahbrewerexample.com,701.843.6349x578,18-08-2015
+42,Tina,Wall,3,Financial Advisor,qnelsonexample.org,635-618-2337,27-09-2014
+43,Matthew,Sheppard,4,Teller,harry08example.org,900-984-2710x947,
+44,Kimberly,James,6,Teller,shelley71example.org,871590-2294x1318,14-07-2024
+45,Christine,Lynch,2,Loan Officer,michelle64example.net,,03-11-2021
+46,Antonio,Roberts,2,Teller,colleenbakerexample.org,932681-2067,
+47,Charles,Martin,7,Loan Officer,jacqueline71example.net,649.436.1832,03-12-2014
+48,Jeremy,Craig,2,Loan Officer,scott74example.net,248387-7190x6594,08-10-2023
+49,Barbara,Hines,6,Teller,keyemilyexample.com,,20-10-2012
+50,Shawn,Edwards,6,,lmoonexample.net,871275-6551x25674,04-03-2015
+51,James,Dunn,10,Mortgage Specialist,ahancockexample.net,1-976-203-8597,03-11-2024
+52,Victoria,Durham,5,Loan Officer,fgilmoreexample.org,3935248086,20-05-2017
+53,Joshua,Tyler,1,Teller,hollandericexample.net,484-367-7378x2639,
+54,Stanley,Morris,12,Compliance Officer,ymorganexample.net,704-849-9727x875,07-01-2013
+55,Morgan,Alexander,8,Financial Advisor,ashleyhallexample.com,7573662702,
+56,Christina,Young,9,Teller,jsmithexample.com,1-921-274-5961x5865,12-12-2020
+57,Ashlee,Sparks,2,Accountant,wendy16example.org,001-517-824-0050x45562,20-09-2012
+58,Rachel,Byrd,7,Customer Service Representative,lynchpatrickexample.net,279.923.7474,
+59,Kevin,Hayden,2,,charleslandryexample.net,,16-01-2021
+60,Marissa,Leach,9,Compliance Officer,mbruceexample.com,213.969.5944x0640,30-05-2022
+61,Christopher,Phillips,5,Teller,catherinegomezexample.net,794.421.0470,
+62,Michelle,Ramsey,11,,ithompsonexample.net,488542-4745x171,04-09-2025
+63,Angel,Henson,10,,christopher60example.com,1-517-954-9651,25-12-2018
+64,Shawn,Santiago,6,Mortgage Specialist,deborahreidexample.com,001-446-812-0047x113,21-11-2021
+65,Nicole,Pena,10,Customer Service Representative,umatthewsexample.org,,04-05-2023
+66,James,Martinez,4,,rcrosbyexample.org,001-853-677-3515x850,27-07-2023
+67,Mark,Hernandez,12,Customer Service Representative,ndavisexample.net,1-590-505-3293x1839,28-05-2024
+68,Amber,Lindsey,2,Operations Manager,ramireztraceyexample.org,,05-10-2011
+69,Thomas,Strickland,1,,andersonmichaelexample.org,001-350-324-0268,18-03-2018
+70,Jennifer,Wallace,11,Operations Manager,hayesjeffreyexample.net,3849700766,21-05-2024
+71,Melissa,Curtis,4,,charlene12example.com,1-398-356-9847x896,21-04-2022
+72,Ryan,Garner,5,Loan Officer,russellbeasleyexample.com,376-361-5654x52711,18-12-2015
+73,Dale,Romero,2,Teller,angelawillisexample.net,1-651-765-6049,23-06-2012
+74,Anthony,Nelson,4,Mortgage Specialist,gwalkerexample.com,1-251-649-3689,13-03-2022
+75,Kimberly,Bradley,2,Customer Service Representative,michael22example.net,1-661-720-1836x67525,12-05-2011
+76,Justin,Gregory,7,Loan Officer,moorekarenexample.org,1-814-376-7976x43815,14-10-2017
+77,Julie,Thompson,5,Mortgage Specialist,brandon69example.org,2349324451,31-01-2016
+78,Jenna,Butler,8,Financial Advisor,vincentwhitakerexample.com,860-860-7159,04-11-2011
+79,Steve,Norris,11,Operations Manager,burchgeorgeexample.net,,16-10-2015
+80,William,Wilson,6,,prichardexample.com,001-468-316-4535,27-02-2018
+81,Erin,Macias,3,Compliance Officer,michael23example.org,943929-2127,15-04-2020
+82,Steven,Johnson,6,Teller,michelle52example.com,377-644-9058,25-11-2015
+83,Dale,Nolan,6,Compliance Officer,chase19example.net,267.998.0793x59782,30-06-2015
+84,Kristina,Holland,4,Accountant,wagnergeraldexample.org,001-777-288-9255x466,
+85,Angelica,Schneider,11,Accountant,riveraangelaexample.com,349-625-1925x4629,
+86,Kenneth,French,5,IT Support Specialist,lisa81example.net,1-468-350-5423x57332,14-02-2018
+87,Michael,Ball,12,Mortgage Specialist,stanleynancyexample.net,296822-2927,06-07-2025
+88,Tammy,Montoya,11,IT Support Specialist,karen73example.net,847.835.9774,26-10-2022
+89,Morgan,Spencer,11,Accountant,moniquewilliamsexample.com,,23-08-2011
+90,Paul,Miller,2,IT Support Specialist,mitchellkathrynexample.com,782.561.3750x606,04-08-2013
+91,Jason,Hernandez,10,Financial Advisor,sarah52example.org,2476277901,15-01-2025
+92,Kelly,Smith,12,Branch Manager,srodriguezexample.org,510-436-9711x7980,
+93,Jon,Smith,3,Customer Service Representative,john62example.net,1-818-751-8888x80670,
+94,Crystal,Cain,9,Compliance Officer,cooperjessicaexample.net,995-920-5852,
+95,Michael,Norman,12,Mortgage Specialist,baldwinsherryexample.org,530-630-5486x8740,07-11-2023
+96,Julia,Kline,4,Mortgage Specialist,joshua56example.com,,09-03-2016
+97,Joseph,Miller,3,Compliance Officer,tylerjimenezexample.net,,16-10-2016
+98,Jessica,Buck,8,IT Support Specialist,lmorrisonexample.net,951-215-4479x6275,02-11-2019
+99,Carlos,Osborne,7,Financial Advisor,yhillexample.org,265-482-0297,11-11-2015
+100,Eric,Cole,5,Compliance Officer,cherringexample.net,,08-12-2015
+101,Jane,Lewis,11,Mortgage Specialist,khinesexample.org,656.654.3102x78681,16-10-2019
+102,William,Martinez,12,Teller,igonzalezexample.org,427.715.5188x442,
+103,Kyle,Key,9,Loan Officer,laurayoungexample.com,3583957829,
+104,Katrina,Anderson,4,Operations Manager,xfoxexample.com,001-412-451-7785,17-01-2018
+105,David,Turner,11,Compliance Officer,guerraaprilexample.com,525635-8414,15-07-2018
+106,Donna,Le,6,,brittanycarpenterexample.org,,06-09-2019
+107,Kenneth,Jones,1,,bryananthonyexample.org,1-594-839-6907x8447,17-12-2010
+108,Joseph,Wright,4,Customer Service Representative,dperryexample.org,992-355-5625x88153,
+109,Robert,Estes,1,,williamssoniaexample.net,,
+110,Brandy,Williams,6,Customer Service Representative,lisapeckexample.net,532-578-7747x01687,02-07-2014
+111,Paul,Cole,7,Mortgage Specialist,amitchellexample.org,624356-5060x98358,18-10-2018
+112,Eduardo,Barry,5,,andersoncolinexample.com,985-923-9868x00025,27-03-2012
+113,Candice,Baker,2,,francisco94example.net,688-287-9470x55169,
+114,Robert,Hampton,4,Compliance Officer,jennifersilvaexample.org,896.523.0913x07562,22-09-2024
+115,Joshua,Evans,10,,thorntonaprilexample.net,578-565-2785x85497,23-01-2025
+116,Stephanie,Miller,12,Operations Manager,kellie37example.com,258.644.1986x6524,12-10-2024
+117,Craig,Rivera,6,,julie33example.net,584-221-9933x083,23-07-2017
+118,Sarah,Johnson,4,Operations Manager,adampierceexample.org,877434-5401x93802,18-05-2023
+119,Melissa,Mcdonald,11,,vlopezexample.com,9044991547,31-01-2013
+120,Jonathan,Lopez,8,Accountant,riverajessicaexample.net,,
+121,Jose,Young,7,Accountant,krystal93example.org,1-566-285-1612x275,22-01-2022
+122,Jeffrey,Anderson,11,Financial Advisor,kevin90example.com,1-753-501-7426x8414,14-06-2012
+123,Franklin,Bond,8,Accountant,robert87example.net,1-533-491-8785x19108,25-01-2017
+124,Jonathan,Smith,3,Customer Service Representative,jenniferburnsexample.net,207.828.6790x874,27-06-2013
+125,Amber,Brown,5,Customer Service Representative,williamsmelvinexample.org,,21-04-2024
+126,Jessica,Walker,3,Operations Manager,ajohnsonexample.org,001-826-456-7661x82512,
+127,John,Jones,4,,avilatiffanyexample.com,1-886-286-3375x24310,03-07-2019
+128,Lisa,Dennis,12,Mortgage Specialist,tharperexample.org,606.573.8302,07-02-2015
+129,Ricky,Evans,9,,joel28example.org,744808-9268x70568,10-12-2012
+130,Meredith,Thomas,9,Accountant,oallenexample.com,,29-05-2017
+131,Emily,Morrison,5,Accountant,harttammyexample.net,626.834.3517x51830,23-12-2023
+132,Angelica,Mendoza,12,Compliance Officer,lindamatthewsexample.net,,29-11-2023
+133,Jose,Hunt,10,Accountant,kevin03example.org,001-717-639-3638x5467,15-12-2017
+134,Kenneth,Gonzalez,7,IT Support Specialist,langjenniferexample.com,655.860.9320,05-09-2013
+135,Sierra,Barnett,10,Financial Advisor,victorpenaexample.net,247-377-2522x87280,25-03-2022
+136,Alfred,Patel,7,IT Support Specialist,otaylorexample.org,920-938-7509,31-07-2016
+137,Lisa,Adams,6,,morenojoshuaexample.com,5866211823,08-05-2016
+138,Christopher,Bruce,4,IT Support Specialist,susan79example.org,001-234-410-1666x870,26-04-2020
+139,Sarah,Edwards,3,Financial Advisor,ariel18example.org,239.474.0148,19-05-2025
+140,Sarah,Evans,9,,karenmarquezexample.com,,09-01-2019
+141,Anthony,Nelson,8,IT Support Specialist,irhodesexample.com,821785-0163x1599,17-11-2025
+142,Michael,Davis,2,Accountant,jperezexample.com,829761-9431x14262,
+143,Christopher,Jordan,1,Accountant,sean41example.org,,29-11-2018
+144,Angela,Carlson,2,,fgarciaexample.com,,20-07-2022
+145,Gary,Hill,3,Compliance Officer,asmithexample.com,001-418-339-8262x24447,18-10-2014
+146,Scott,Jordan,11,Loan Officer,wardsherylexample.net,1-879-793-7124x0659,
+147,Nicholas,Velasquez,3,Customer Service Representative,kevinmorrisonexample.net,575.726.5479,
+148,Emily,Taylor,11,Mortgage Specialist,kdiazexample.org,001-382-880-7374,05-11-2014
+149,Kayla,Sandoval,7,Accountant,donna66example.org,397.396.8868x058,06-09-2015
+150,Neil,Ford,10,Mortgage Specialist,hartdeannaexample.net,556910-1438x8899,14-11-2020
+151,Samuel,Horton,2,Customer Service Representative,michaeljohnsonexample.org,961-312-5457x3875,07-02-2015
+152,Jacob,Sandoval,7,,bradley10example.com,1-812-438-2825x8673,30-04-2016
+153,Jose,Huffman,7,,shannonjordanexample.org,001-933-341-9182x553,11-06-2018
+154,Lawrence,Allen,10,Teller,candice96example.net,355-479-2499,15-11-2011
+155,Jacob,Wilkinson,8,Accountant,heather86example.com,1-629-466-2782x827,
+156,Gary,Cunningham,9,Mortgage Specialist,glennstephanieexample.com,936988-7676,25-09-2022
+157,Amy,Fritz,5,IT Support Specialist,kellyhillexample.net,227-997-8819x1485,22-08-2011
+158,Jose,Atkins,9,Loan Officer,kennethkiddexample.com,,
+159,Jason,Rojas,1,Mortgage Specialist,gonzalesvictoriaexample.org,,09-01-2021
+160,Keith,Adams,11,Financial Advisor,imartinexample.org,709.658.4982,23-09-2023
+161,Barbara,Adams,12,Accountant,taylorkarenexample.com,9424232536,17-08-2016
+162,Tammy,Summers,2,Operations Manager,yjonesexample.org,884557-7590x1751,30-11-2017
+163,David,Phelps,11,Mortgage Specialist,maria58example.net,,12-08-2022
+164,Allen,Noble,9,Financial Advisor,williamsconnieexample.com,,12-07-2012
+165,Jessica,Fischer,5,,bsmithexample.org,001-824-624-1541x520,12-11-2016
+166,Heather,Woods,11,Mortgage Specialist,padillaaaronexample.com,329-838-7005,30-08-2013
+167,Jennifer,Fuller,6,Accountant,crosscurtisexample.com,942762-2189x092,03-06-2012
+168,Joshua,Miller,2,Loan Officer,cjensenexample.org,412-519-6565,08-11-2018
+169,Valerie,Peck,5,Compliance Officer,kimberly04example.org,398.236.4037x61379,11-02-2012
+170,Jacqueline,Miller,7,Operations Manager,rdiazexample.org,001-871-809-1043x00684,02-08-2018
+171,Samantha,Mccann,3,IT Support Specialist,joshuacollinsexample.net,,26-06-2012
+172,Samuel,Ashley,8,Accountant,peter14example.net,,26-10-2013
+173,Cheryl,Brown,1,Accountant,christopherhamiltonexample.com,,27-08-2020
+174,Jessica,Wilson,12,IT Support Specialist,davidzimmermanexample.net,4276588425,
+175,Michael,Scott,12,Accountant,rogersrubenexample.net,949-417-7850,
+176,Harold,Horne,5,Customer Service Representative,shannonemilyexample.org,880.400.3075,26-07-2010
+177,Natalie,Cline,9,,pwalkerexample.com,001-854-319-5180x2380,17-05-2022
+178,Adam,Ortiz,3,Branch Manager,mark87example.org,534494-9375x973,23-09-2013
+179,Katherine,Bennett,9,Accountant,cynthia05example.org,,22-10-2021
+180,Dana,Foster,2,Compliance Officer,dalton83example.com,302.441.0386x5719,21-06-2019
+181,Daniel,Cole,11,IT Support Specialist,grahamtamaraexample.org,345-465-5743x1329,
+182,Shannon,Ford,5,Loan Officer,richard85example.org,,22-08-2023
+183,Lori,Thompson,11,Compliance Officer,mooreginaexample.net,001-690-635-2135x680,26-03-2025
+184,Nathan,Mccoy,9,Teller,jhawkinsexample.org,571-821-0032,24-04-2020
+185,Lorraine,Foster,10,Accountant,samantha10example.org,472.815.1070,22-06-2010
+186,Christopher,Reyes,4,Operations Manager,nthompsonexample.org,947-220-9993x476,15-09-2016
+187,Anthony,Cochran,3,Operations Manager,crystalphamexample.org,757587-5985x6420,30-06-2014
+188,Savannah,Frey,6,Compliance Officer,xmorenoexample.net,821.733.4803,11-10-2012
+189,Benjamin,Brown,3,,brittanydrakeexample.net,490959-9293x784,17-08-2019
+190,Meghan,Valencia,9,Compliance Officer,foxaaronexample.net,425.325.0029,14-05-2025
+191,Kurt,Barker,9,Loan Officer,janet69example.org,445-822-6752x89539,15-01-2012
+192,Melissa,Townsend,1,Mortgage Specialist,rushstacyexample.com,,29-01-2019
+193,Jeffrey,Cunningham,10,,carriemccallexample.net,,26-12-2024
+194,Samuel,Barnes,6,Compliance Officer,markmillerexample.com,221-857-0433x15410,29-08-2012
+195,Andrew,Green,8,,ysnyderexample.com,1-261-679-3271,04-09-2011
+196,Eric,Garcia,1,Compliance Officer,george62example.net,481-859-9706,16-04-2013
+197,Brian,Smith,2,IT Support Specialist,robertspencerexample.net,1-944-443-1069,28-05-2011
+198,Darlene,Hughes,6,Accountant,bgonzalezexample.org,641371-4677,08-12-2015
+199,Jose,Marshall,5,Operations Manager,cwoodexample.org,,14-08-2013
+200,Kent,Foster,4,Branch Manager,anne21example.org,1-558-969-3806x86879,30-08-2023
