@@ -1,0 +1,124 @@
+-- =========================================
+-- CITI BANK DATA ANALYSIS
+-- 06: Card Portfolio Optimisation Analysis
+-- =========================================
+-- SECTION 1.A: VI.A Customers using 90% or more of their credit limit 
+                We need: 
+                Customer ID  
+                Customer name  
+                Card number  
+                Credit limit  
+                Account balance  
+               Percentage of credit used
+-- =========================================
+-- Answer:
+-- Step 1: Select the required customer, card, and account information 
+             SELECT 
+            c.customer_id, 
+ -- Step 2: Combine first and last name 
+          CONCAT(c.first_name, ' ', c.last_name) AS customer_name, 
+           ca.card_number, 
+           ca.credit_limit, 
+           a.balance, 
+-- Step 3: Calculate the percentage of credit used 
+           ROUND( 
+           100 * SAFE_DIVIDE(a.balance, ca.credit_limit), 
+           2) AS percentage_of_credit_used 
+-- Step 4: Start with the customers table 
+           FROM `hip-rain-322909.banking_data.customers` AS c 
+-- Step 5: Join customers with their accounts 
+           JOIN `hip-rain-322909.banking_data.accounts` AS a 
+           ON c.customer_id = a.customer_id 
+-- Step 6: Join accounts with cards 
+           JOIN `hip-rain-322909.banking_data.cards` AS ca 
+           ON a.account_id = ca.account_id 
+-- Step 7: Select only active credit cards 
+           WHERE ca.card_status = 'ACTIVE' 
+           AND ca.card_type = 'CREDIT' 
+-- Step 8: Keep customers whose balance is 90% or more of their credit limit 
+           AND SAFE_DIVIDE(a.balance, ca.credit_limit) >= 0.90  
+-- Step 9: Sort by highest percentage of credit used 
+           ORDER BY percentage_of_credit_used DESC;
+
+-- =========================================
+-- Question SECTION VI.B: Card type and monthly spending in 2025 
+                  We need:Card type  
+                          Month  
+                          Total amount spent  
+                          Number of unique cardholders  
+                          Average transaction size  
+                          Only active cards  
+                          Only transactions from 2025 
+-- =========================================
+-- Answer: 
+-- Step 1: Select the card type 
+           SELECT 
+           ca.card_type, 
+-- Step 2: Extract the month from the transaction date 
+           EXTRACT(MONTH FROM t.transaction_date) AS month, 
+-- Step 3: Calculate the total amount spent 
+            SUM(t.amount) AS total_amount_spent, 
+-- Step 4: Count unique cardholders using customer_id from accounts 
+           COUNT(DISTINCT a.customer_id) AS number_of_unique_cardholders, 
+-- Step 5: Calculate the average transaction size 
+           ROUND(AVG(t.amount), 2) AS average_transaction_size 
+-- Step 6: Start with the transactions table 
+          FROM `hip-rain-322909.banking_data.transactions` AS t 
+-- Step 7: Join transactions with accounts 
+           JOIN `hip-rain-322909.banking_data.accounts` AS a 
+           ON t.account_id = a.account_id 
+-- Step 8: Join accounts with cards 
+           JOIN `hip-rain-322909.banking_data.cards` AS ca 
+           ON a.account_id = ca.account_id 
+-- Step 9: Include only active cards 
+            WHERE ca.card_status = 'ACTIVE' 
+-- Step 10: Include only transactions from 2025 
+            AND EXTRACT(YEAR FROM t.transaction_date) = 2025 
+-- Step 11: Group by card type and month 
+            GROUP BY 
+            ca.card_type, 
+            EXTRACT(MONTH FROM t.transaction_date) 
+-- Step 12: Sort by card type and month 
+            ORDER BY 
+            ca.card_type, 
+             month; 
+
+-- =========================================
+-- Question SECTION VI.C: Card type and transaction type statistics 
+                 We need: 
+                         Card type  
+                         Transaction type  
+                         Number of transactions  
+                         Total transaction amount  
+                         Average transaction amount 
+-- =========================================
+-- Answer :
+ -- Step 1: Select the card type and transaction type 
+             SELECT 
+            ca.card_type, 
+           t.transaction_type, 
+-- Step 2: Count the transactions for each combination 
+           COUNT(t.transaction_id) AS number_of_transactions, 
+-- Step 3: Calculate the total transaction amount 
+           SUM(t.amount) AS total_transaction_amount, 
+-- Step 4: Calculate the average transaction amount 
+          ROUND( 
+          AVG(t.amount), 2 ) AS average_transaction_amount 
+-- Step 5: Start with the cards table 
+          FROM `hip-rain-322909.banking_data.cards` AS ca 
+-- Step 6: Join cards with accounts 
+          JOIN `hip-rain-322909.banking_data.accounts` AS a 
+          ON ca.account_id = a.account_id 
+-- Step 7: Join accounts with transactions 
+         JOIN `hip-rain-322909.banking_data.transactions` AS t 
+         ON a.account_id = t.account_id 
+-- Step 8: Group by card type and transaction type 
+           GROUP BY 
+           ca.card_type, 
+           t.transaction_type 
+-- Step 9: Sort by card type and transaction count from highest to lowest 
+           ORDER BY 
+           ca.card_type, 
+           number_of_transactions DESC; 
+
+ 
