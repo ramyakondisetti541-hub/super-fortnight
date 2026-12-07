@@ -1,0 +1,140 @@
+-- =========================================
+-- CITI BANK DATA ANALYSIS
+-- 05:  Customer Service and Interaction Analysis
+-- =========================================
+
+-- Question SECTION V.A: GROUP_CONCAT() → STRING_AGG()  
+                         DATE_FORMAT() → FORMAT_DATE() or FORMAT_TIMESTAMP() 
+                   V.A Branch interactions, complaints, employees, and positions 
+                            We need to show: 
+                            Branch name  
+                            Total number of interactions  
+                             Number of complaints  
+                             Complaint rate percentage  
+                             Number of employees  
+                             Employee positions 
+-- =========================================
+     Answer:
+-- Step 1: Calculate interaction and complaint statistics for each branch 
+           WITH interaction_stats AS ( 
+          SELECT 
+          b.branch_id, 
+          b.branch_name, 
+-- Step 2: Count all interactions handled by branch employees 
+           COUNT(ci.interaction_id) AS total_interactions, 
+ -- Step 3: Count only complaint interactions 
+           COUNTIF(ci.interaction_type = 'COMPLAINT') AS number_of_complaints, 
+ -- Step 4: Calculate complaint rate percentage 
+          ROUND( 
+          100 * SAFE_DIVIDE( 
+          COUNTIF(ci.interaction_type = 'COMPLAINT'), 
+            COUNT(ci.interaction_id) 
+            ),  2 ) AS complaint_rate_percentage 
+          FROM `hip-rain-322909.banking_data.branches` AS b 
+-- Step 5: Connect branches to employees 
+          JOIN `hip-rain-322909.banking_data.employees` AS e 
+          ON b.branch_id = e.branch_id 
+-- Step 6: Connect employees to customer interactions 
+       JOIN `hip-rain-322909.banking_data.customer_interactions` AS ci 
+       ON e.employee_id = ci.employee_id 
+        GROUP BY 
+        b.branch_id, 
+        b.branch_name 
+         ), 
+-- Step 7: Calculate employee information separately for each branch 
+           employee_stats AS ( 
+           SELECT 
+          b.branch_id, 
+-- Step 8: Count employees 
+          COUNT(e.employee_id) AS number_of_employees, 
+-- Step 9: List distinct employee positions 
+          STRING_AGG(DISTINCT e.position, ', ') AS employee_positions 
+          FROM `hip-rain-322909.banking_data.branches` AS b 
+           LEFT JOIN `hip-rain-322909.banking_data.employees` AS e 
+            ON b.branch_id = e.branch_id 
+             GROUP BY b.branch_id 
+            ) 
+-- Step 10: Combine branch interaction statistics with employee information 
+            SELECT 
+           i.branch_name, 
+           i.total_interactions, 
+           i.number_of_complaints, 
+           i.complaint_rate_percentage, 
+           e.number_of_employees, 
+           e.employee_positions 
+           FROM interaction_stats AS i 
+           LEFT JOIN employee_stats AS e 
+           ON i.branch_id = e.branch_id 
+-- Step 11: Sort by highest complaint rate first 
+            ORDER BY i.complaint_rate_percentage DESC; 
+
+-- =========================================
+-- -- Question SECTION V.B: Customers who complained in 3 or more different months           
+       We need: 
+       Customer ID  
+       Customer name  
+       Number of different months in which they complained  
+       Total complaints  
+       The months they complained
+-- =========================================
+-- Answers: 
+-- Step 1: Select only COMPLAINT interactions 
+            WITH complaint_data AS ( 
+            SELECT 
+            ci.customer_id, 
+ -- Step 2: Get the customer's name 
+            CONCAT(c.first_name, ' ', c.last_name) AS customer_name, 
+ -- Step 3: Convert the interaction date into Year-Month format 
+            FORMAT_DATE('%Y-%m', ci.interaction_date) AS complaint_month 
+            FROM `hip-rain-322909.banking_data.customer_interactions` AS ci 
+ -- Step 4: Join interactions with customers 
+            JOIN `hip-rain-322909.banking_data.customers` AS c 
+            ON ci.customer_id = c.customer_id 
+            WHERE ci.interaction_type = 'COMPLAINT' 
+           ), 
+           customer_complaint_summary AS ( 
+             SELECT 
+            customer_id, 
+            customer_name, 
+-- Step 5: Count distinct months in which the customer complained 
+            COUNT(DISTINCT complaint_month) AS number_of_complaint_months, 
+-- Step 6: Count total complaints 
+           COUNT(*) AS total_complaints, 
+-- Step 7: List the distinct months in which they complained 
+             STRING_AGG( 
+            DISTINCT complaint_month, 
+            ', ' ORDER BY complaint_month 
+           ) AS complaint_months 
+           FROM complaint_data 
+           GROUP BY 
+           customer_id, 
+           customer_name 
+            ) 
+-- Step 8: Select only customers who complained in 3 or more months 
+           SELECT 
+           customer_id, 
+           customer_name, 
+           number_of_complaint_months, 
+           total_complaints, 
+           complaint_months 
+           FROM customer_complaint_summary 
+           WHERE number_of_complaint_months >= 3 
+-- Step 9: Sort by complaint months and then total complaints 
+           ORDER BY 
+           number_of_complaint_months DESC, 
+           total_complaints DESC; 
+
+-- =========================================
+
+
+
+
+
+
+
+
+
+
+
+
+
